@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SmartPillBox.App">
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- ===================================================== -->
+            <!-- ===== TEMA GLASS GELAP (ADAPTIF KE BACKGROUND OBAT) === -->
+            <!-- ===================================================== -->
+            <!--
+              Palet diambil & diselaraskan dari Gambar 1 (foto obat, latar MERAH):
+              - Utama (Primary)  : AMBER -> ORANYE  (echo kapsul oranye)  -> tombol
+              - Aksen (Accent)   : amber emas       -> brand & link
+              - Kartu kaca GELAP-hangat + teks PUTIH  -> kontras tinggi di atas
+                background merah yang ramai (readability tetap terjaga).
+            -->
+            <Color x:Key="PrimaryColor">#F2740C</Color>   <!-- oranye tua (border tombol sekunder) -->
+            <Color x:Key="PrimaryCyan">#FFA52B</Color>    <!-- amber (ujung gradien tombol) -->
+            <Color x:Key="AccentAmber">#FFB13D</Color>    <!-- aksen emas -->
+            <Color x:Key="TextLight">#FBF1EA</Color>      <!-- putih hangat -->
+            <Color x:Key="TextMuted">#E3CCBE</Color>      <!-- teks redup hangat -->
+            <Color x:Key="FieldLabelColor">#D2BBAE</Color>
+            <Color x:Key="LinkColor">#FFB13D</Color>
+            <Color x:Key="CardGlass">#C2150B08</Color>    <!-- kaca gelap-hangat, agak pekat utk kontras -->
+            <Color x:Key="CardStroke">#36FFFFFF</Color>
+            <Color x:Key="FieldGlass">#1FFFFFFF</Color>
+            <Color x:Key="FieldStrokeLight">#3DFFFFFF</Color>
+
+            <!-- ===== LABEL ===== -->
+            <Style x:Key="BrandLabel" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource AccentAmber}" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CharacterSpacing" Value="1.5" />
+            </Style>
+
+            <Style x:Key="TitleLabel" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource TextLight}" />
+                <Setter Property="FontSize" Value="33" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="LineHeight" Value="1.05" />
+            </Style>
+
+            <Style x:Key="SubtitleLabel" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource TextMuted}" />
+                <Setter Property="FontSize" Value="14" />
+            </Style>
+
+            <Style x:Key="FieldLabel" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource FieldLabelColor}" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CharacterSpacing" Value="1" />
+            </Style>
+
+            <Style x:Key="MutedSmall" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource TextMuted}" />
+                <Setter Property="FontSize" Value="13" />
+            </Style>
+
+            <Style x:Key="LinkLabel" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource LinkColor}" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+
+            <!-- ===== KARTU KACA ===== -->
+            <Style x:Key="CardBorder" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource CardGlass}" />
+                <Setter Property="Stroke" Value="{StaticResource CardStroke}" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="StrokeShape">
+                    <Setter.Value>
+                        <RoundRectangle CornerRadius="24" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Shadow">
+                    <Setter.Value>
+                        <Shadow Brush="Black" Opacity="0.5" Radius="34" Offset="0,14" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- ===== KOTAK INPUT ===== -->
+            <Style x:Key="FieldBorder" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource FieldGlass}" />
+                <Setter Property="Stroke" Value="{StaticResource FieldStrokeLight}" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="Padding" Value="12,2" />
+                <Setter Property="StrokeShape">
+                    <Setter.Value>
+                        <RoundRectangle CornerRadius="12" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- ===== CHIP PEMILIHAN ROLE (kondisi default/belum dipilih) ===== -->
+            <Style x:Key="RoleChip" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource FieldGlass}" />
+                <Setter Property="Stroke" Value="{StaticResource FieldStrokeLight}" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="StrokeShape">
+                    <Setter.Value>
+                        <RoundRectangle CornerRadius="14" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- ===== TOMBOL ===== -->
+            <Style x:Key="PrimaryButton" TargetType="Button">
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="HeightRequest" Value="52" />
+                <Setter Property="CornerRadius" Value="14" />
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#FFA52B" Offset="0" />
+                            <GradientStop Color="#F2740C" Offset="1" />
+                        </LinearGradientBrush>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="SecondaryButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource FieldGlass}" />
+                <Setter Property="TextColor" Value="{StaticResource TextLight}" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="HeightRequest" Value="48" />
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="BorderColor" Value="{StaticResource PrimaryColor}" />
+                <Setter Property="BorderWidth" Value="1" />
+            </Style>
+
+            <!-- ===== ENTRY & PICKER ===== -->
+            <Style TargetType="Entry">
+                <Setter Property="TextColor" Value="{StaticResource TextLight}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource TextMuted}" />
+                <Setter Property="FontSize" Value="15" />
+            </Style>
+
+            <Style TargetType="Picker">
+                <Setter Property="TextColor" Value="{StaticResource TextLight}" />
+                <Setter Property="TitleColor" Value="{StaticResource TextMuted}" />
+                <Setter Property="FontSize" Value="15" />
+            </Style>
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
